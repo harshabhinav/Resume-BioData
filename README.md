@@ -52,11 +52,8 @@ Pick any one:
 2. **Netlify Drop** — https://app.netlify.com/drop → drag the whole folder.
 3. **Vercel** — https://vercel.com/new → import the repo → deploy with default settings.
 
-## Items still to fill in (student)
+## Content notes
 
-- [ ] Bio-Data personal fields: date of birth, gender, father's name, mother's name, full permanent &amp; present address, full mobile number.
-- [ ] Class X and Class XII percentages.
-- [ ] Hobbies and strengths.
-- [ ] Optional: any other spoken language.
-
-Every pending field is already rendered as an obvious dashed-italic placeholder (`.ph`) on the live page, so nothing is hidden.
+- Class X and Class XII scores are intentionally shown as `—` (not disclosed).
+- The mobile number is masked as `+91 XXXXXXXXXX` on the Bio-Data and Contact pages.
+- Email and online profiles are shown as given in the resume.
