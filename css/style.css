@@ -225,6 +225,7 @@ html[data-theme="light"] .icon-btn .moon { display: none; }
 .profile-card { display: grid; grid-template-rows: auto 1fr; gap: 1rem; }
 .profile-photo {
   width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  object-position: center top;   /* keep the face; crop from the bottom */
   border-radius: 14px; background: var(--card-2);
   border: 1px solid var(--line-strong);
 }
