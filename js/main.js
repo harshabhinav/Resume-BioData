@@ -196,11 +196,12 @@ $(function () {
   $msg.on("input", update); update();
 });
 
-/* ---------- 14. Contact: form validation (jQuery) ---------- */
+/* ---------- 14. Contact: form validation + real submission (jQuery) ---------- */
 $(function () {
   const $form = $("#contact-form");
   if (!$form.length) return;
 
+  // Validation rules — applied client-side before the native submit fires.
   const rules = {
     name: v => v.trim().length >= 2 || "Please enter your name (2+ characters).",
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || "Please enter a valid email address.",
@@ -209,23 +210,34 @@ $(function () {
   };
   function validateField(name) {
     const $field = $form.find("[name='" + name + "']");
+    if (!$field.length) return true;
     const $wrap = $field.closest(".field");
     const res = rules[name]($field.val());
     if (res === true) { $wrap.removeClass("error"); return true; }
     $wrap.addClass("error").find(".err-msg").text(res);
     return false;
   }
-  $form.find("[name]").on("blur input change", function () { validateField($(this).attr("name")); });
+  // Only re-validate named user fields (skip FormSubmit hidden _* inputs)
+  Object.keys(rules).forEach(name => {
+    $form.find("[name='" + name + "']").on("blur input change", () => validateField(name));
+  });
 
   $form.on("submit", function (e) {
-    e.preventDefault();
     let ok = true;
     for (const k of Object.keys(rules)) if (!validateField(k)) ok = false;
-    if (!ok) { showToast("Please fix the highlighted fields.", "error"); return; }
-    showToast("Thanks! This is a demo form — no message was actually sent.");
-    $form[0].reset();
-    $(".counter").text("0 / 500");
+    if (!ok) {
+      e.preventDefault();
+      showToast("Please fix the highlighted fields.", "error");
+      return;
+    }
+    // Valid — let the browser POST to FormSubmit; it will redirect to ?sent=1.
   });
+
+  // On successful return from FormSubmit (?sent=1), show the thank-you toast.
+  if (new URLSearchParams(location.search).get("sent") === "1") {
+    showToast("Thanks — your message is on its way to my inbox.");
+    history.replaceState(null, "", location.pathname);
+  }
 
   function showToast(msg, kind) {
     const $t = $("#toast").text(msg).removeClass("show error");
@@ -233,7 +245,7 @@ $(function () {
     else $t.css("border-color", "var(--accent)");
     $t.addClass("show");
     clearTimeout(window.__toastT);
-    window.__toastT = setTimeout(() => $t.removeClass("show"), 3200);
+    window.__toastT = setTimeout(() => $t.removeClass("show"), 4000);
   }
 });
 

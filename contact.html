@@ -45,8 +45,7 @@
     <p style="max-width:60ch">
       I'm open to internships, collaborations and interesting problems.
       Use any of the channels below, or drop a quick note through the form —
-      it validates in-browser but <strong>nothing is actually sent</strong>
-      (the site is static, this is a demo).
+      it goes straight to my inbox.
     </p>
 
     <div class="contact-grid" style="margin-top:1.4rem">
@@ -128,11 +127,23 @@
         </section>
       </aside>
 
-      <!-- Right: form -->
+      <!-- Right: form — posts to FormSubmit (free, no signup).
+           First-ever submission triggers one verification email to the inbox owner;
+           after that one click, future submissions go straight through. -->
       <section class="card reveal">
-        <form id="contact-form" class="message" novalidate>
+        <form id="contact-form" class="message"
+              action="https://formsubmit.co/harshabhinav12@gmail.com"
+              method="POST" novalidate>
+          <!-- FormSubmit configuration (hidden inputs) -->
+          <input type="hidden" name="_subject" value="New message from your portfolio site" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://harshabhinav.github.io/Resume-BioData/contact.html?sent=1" />
+          <!-- Honeypot anti-spam field (bots fill it, humans don't see it) -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
           <fieldset>
-            <legend>Send a message (demo)</legend>
+            <legend>Send a message</legend>
 
             <div class="field">
               <label for="f-name">Your name</label>
@@ -150,10 +161,10 @@
               <label for="f-subject">Subject</label>
               <select id="f-subject" name="subject">
                 <option value="">— choose a subject —</option>
-                <option value="internship">Internship opportunity</option>
-                <option value="collab">Collaboration / project</option>
-                <option value="hire">Freelance / hiring</option>
-                <option value="other">Other</option>
+                <option value="Internship opportunity">Internship opportunity</option>
+                <option value="Collaboration / project">Collaboration / project</option>
+                <option value="Freelance / hiring">Freelance / hiring</option>
+                <option value="Other">Other</option>
               </select>
               <span class="err-msg"></span>
             </div>
@@ -165,12 +176,12 @@
               <span class="err-msg"></span>
             </div>
 
-            <div style="display:flex; gap:.6rem; align-items:center">
+            <div style="display:flex; gap:.6rem; align-items:center; flex-wrap:wrap">
               <button type="submit" class="btn btn-primary">
                 Send message
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
               </button>
-              <small style="color:var(--muted)">Demo only · nothing is transmitted.</small>
+              <small style="color:var(--muted)">Delivered to my inbox via FormSubmit.</small>
             </div>
           </fieldset>
         </form>
